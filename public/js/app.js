@@ -26,8 +26,21 @@ function appendData(data) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker
-      .register("js/serviceworker.js")
+      .register("/serviceworker.js")
       .then((res) => console.log("service worker registered"))
       .catch((err) => console.log("service worker not registered", err));
   });
 }
+// SEARCH FUNCTIONALITY
+document.getElementById("searchInput").addEventListener("input", function () {
+  let search = this.value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(function (card) {
+    let name = card.querySelector(".card-name").textContent.toLowerCase();
+    if (name.includes(search)) {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+});

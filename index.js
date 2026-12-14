@@ -10,24 +10,22 @@ const sqlite3 = require("sqlite3").verbose();
 const db = new sqlite3.Database("database/data_source.db");
 
 let myString = "[\n";
-db.all("SELECT * FROM extension", function (err, rows) {
+db.all("SELECT * FROM Pokemon", function (err, rows) {
   let myCounter = 0;
   rows.forEach(function (row) {
     // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
     myString =
       myString +
-      '{\n"extID":' +
-      row.extID +
+      '{\n"pokemonID":' +
+      row.pokemonID +
       ',\n"name":"' +
       row.name +
-      '",\n"hyperlink":"' +
-      row.hyperlink +
+      '",\n"type":"' +
+      row.type +
       '",\n"about":"' +
       row.about +
       '",\n"image":"' +
-      row.image +
-      '",\n"language":"' +
-      row.language;
+      row.image;
     myCounter++;
     if (myCounter == rows.length) {
       myString = myString + '"\n}\n';
@@ -71,15 +69,15 @@ app.post("/add.html", function (req, res) {
             req.body.name +
             " we have added your email " +
             req.body.email +
-            " to our distribution list."
+            " to our distribution list.",
         );
-      }
+      },
     );
   });
 });
 
 app.listen(5000, () =>
   console.log(
-    "Server is running on Port 3000, visit http://localhost:3000/ or http://127.0.0.1:3000 to access your website"
-  )
+    "Server is running on Port 5000, visit http://localhost:5000/ or http://127.0.0.1:5000 to access your website",
+  ),
 );
